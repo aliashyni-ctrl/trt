@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Связаться с нами | MAX и ВК</title>
+    <style>
+        :root {
+            --max-color: #6C3AFF;
+            --max-hover: #5528E0;
+            --vk-color: #0077FF;
+            --vk-hover: #0060D0;
+            --bg: #f4f5f9;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --subtext: #5a5a7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #f0f2fa 0%, #e8ecf5 30%, #f5f3fa 70%, #f0f2fa 100%);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Декоративные фоновые круги */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -180px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 58, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -200px;
+            left: -140px;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 119, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px 44px;
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.03),
+                0 12px 30px rgba(0, 0, 0, 0.06),
+                0 30px 60px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0 0 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--subtext);
+            margin-bottom: 36px;
+            line-height: 1.5;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.1px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            background: var(--max-color);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+            transition: background 0.3s ease;
+            border-radius: 16px;
+        }
+
+        .btn:hover::after {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-max {
+            background: var(--max-color);
+        }
+
+        .btn-max:hover {
+            background: var(--max-hover);
+            box-shadow: 0 10px 28px rgba(108, 58, 255, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .btn-vk {
+            background: var(--vk-color);
+        }
+
+        .btn-vk:hover {
+            background: var(--vk-hover);
+            box-shadow: 0 10px 28px rgba(0, 119, 255, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 34px 24px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .btn {
+                padding: 14px 22px;
+                font-size: 15px;
+                border-radius: 14px;
+            }
+
+            .btn::after {
+                border-radius: 14px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок и описание (без иконок) -->
+        <h1>Свяжитесь с нами</h1>
+        <p class="subtitle">
+            Выберите удобный способ связи.<br>Мы ответим вам в ближайшее время.
+        </p>
+
+        <!-- Кнопки без иконок -->
+        <div class="buttons-wrapper">
+            <!-- Кнопка MAX -->
+            <a
+            class="btn btn-max"
+            href="https://max.ru/u/f9LHodD0cOLnYzlNZHMFH4UpuUH39CygHpcqBzneEkFsCUj5m8AsWGYxA1U"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Перейти в MAX"
+            >
+            Связаться через MAX
+        </a>
+
+        <!-- Кнопка ВК -->
+        <a
+        class="btn btn-vk"
+        href="https://vk.ru/club234515009"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Перейти в ВК"
+        >
+        Связаться через ВК
+    </a>
+</div>
+
+<!-- Сноска -->
+<p class="footer-note">
+    Нажмите на кнопку, чтобы перейти
+</p>
+</div>
+</body>
+</html>
